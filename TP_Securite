@@ -1,3 +1,6 @@
+Découverte du protocole Wireless Hart
+
+
 wsniff -i uart0 wihart -c 11
 [ decrypted=False, timestamp=1279202214, channel=11, rssi=-46, is_fcs_valid=True, lqi=176, asn=262640, start_of_slot_timestamp=1279200194, time_slot=10000, base_channel_frequency=5, number_of_channels=0, channel_spacing=5000000 ]
 <Dot15d4FCS  fcf_reserved_1=0 fcf_panidcompress=True fcf_ackreq=False fcf_pending=False fcf_security=False fcf_frametype=Data fcf_srcaddrmode=Short fcf_framever=0 fcf_destaddrmode=Short fcf_reserved_2=0 seqnum=240 fcs=0x3e94 |<Dot15d4Data  dest_panid=0x4cd dest_addr=0xffff src_addr=0x1 |<WirelessHart_DataLink_Hdr  reserved=0 priority=command network_key_use=no pdu_type=advertisement mic=0x58054875 |<WirelessHart_DataLink_Advertisement  asn=262640 security_level_supported=join_keyed join_priority=1 channel_count=15 channel_map=b'\xff\x7f' graph_id=0x0 number_of_superframes=3 superframes=[<Superframe  superframe_id=0 superframe_number_of_slots=1024 superframe_number_of_links=1 superframe_links=[<Link  link_join_slot=405 link_reserved=0 link_use_for_transmission=allowed link_channel_offset=6 |>] |>, <Superframe  superframe_id=1 superframe_number_of_slots=256 superframe_number_of_links=1 superframe_links=[<Link  link_join_slot=24 link_reserved=0 link_use_for_transmission=denied link_channel_offset=4 |>] |>, <Superframe  superframe_id=4 superframe_number_of_slots=128 superframe_number_of_links=6 superframe_links=[<Link  link_join_slot=37 link_reserved=0 link_use_for_transmission=allowed link_channel_offset=10 |>, <Link  link_join_slot=40 link_reserved=0 link_use_for_transmission=allowed link_channel_offset=10 |>, <Link  link_join_slot=55 link_reserved=0 link_use_for_transmission=allowed link_channel_offset=10 |>, <Link  link_join_slot=82 link_reserved=0 link_use_for_transmission=allowed link_channel_offset=10 |>, <Link  link_join_slot=113 link_reserved=0 link_use_for_transmission=allowed link_channel_offset=10 |>, <Link  link_join_slot=120 link_reserved=0 link_use_for_transmission=allowed link_channel_offset=10 |>] |>] |>>>>
@@ -25,10 +28,45 @@ Wireless Hart Data Link header
 Wireless Hart Data Link Advertisement DLPDU
 
 Le seul paquet authentifié est Wireless Hart Data Link header, car il comporte un champ MIC.
-Le paquet chiffré est Wireless Hart Data Link Advertisement DLPDU, car il possède une clef de chiffrement (security_level_supported= join_keyed).
+Aucun paquet n'est chiffré, car aucun ne contient de Security sub-layer.
 
 7) Les principaux champs d'un paquet d'annonce WirelessHART (Wireless Hart Data Link Advertisement DLPDU): 
-Wireless Hart Superframe
-Wireless Hart Link
+asn = 353150
+security_level_supported= join_keyed
+join_priority= 2
+channel_count= 15
+channel_map= b'\xff\x7f'
+graph_id  = 0x0
+number_of_superframes= 2
+\superframes\
+
+8) Un des champs de la superframe est link_join_slot. Cela indique dans quel slot de la superframe on peut transmettre/recevoir. 
+
+
+9)Les 2 superframe possède chacun un lien. Ce lien peut être pour la transmission (si link_use_for_transmission= allowed) ou pour la réception (si link_use_for_transmission= denied). 
+
+Superframe_id = 0
+Transmission
+Slot = 111
+Offset du canal = 11
+
+Superframe_id = 1
+Réception
+Slot = 66
+Offset du canal = 1
+
+
+10) 
+
+
+11) On peut observer uniquement les paquets qui ne sont pas chiffrés. 
+Pour éviter d'observer les paquets d'advertissement, on peut ajouter l'option -ha à la commande wsniff.
+
+12) 
+wsniff -i uart0 wihart -c 11
+
+
+
+Extraction de la Join Key d'un ancien mote
 
 
