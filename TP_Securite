@@ -1,4 +1,4 @@
-Découverte du protocole Wireless Hart
+----- Découverte du protocole Wireless Hart ----- 
 
 
 wsniff -i uart0 wihart -c 11
@@ -67,6 +67,45 @@ wsniff -i uart0 wihart -c 11
 
 
 
-Extraction de la Join Key d'un ancien mote
+----- Extraction de la Join Key d'un ancien mote ----- 
+
+1) Avec la datasheet du LTP5901-WHM/LTP5902-WHM, l'architecture du CPU du micro-contrôleur est ARM Cortex-M3 32-bit. La mémoire Flash fait 512 kB. La quantité de mémoire SRAM disponible est 72 kB.
+
+2) L'interface UART "CLI" correspond aux broches 62 (UART_TX) et 59 (UART_RX).
+Le Baud rate utilisé pour la communication est 9600.
+
+3) On connecte la carte LTP5901-WHM ou LTP5902-WHM avec la carte FTDI FT232H. 
+Puis dans un terminal: pyserial-miniterm /dev/ttyUSB0 9600*
+
+4) Avec la commande "help" on liste l'ensemble des commandes disponibles : 
+   mset
+   mget
+   mseti
+   mgeti
+   mxtal
+   mfs
+   mlog
+   reset
+   mtrace
+   minfo
+   mclearnv
+   mshow
+   set
+   get
+   radiotest
+   trace
+   loc
+   info
+   restore
+La datasheet SmartMesh WirelessHART Mote CLI Guide nous explique la fonction de chaque commande.
+
+5) La commande minfo indique la version du firmware : HART stack ver 1.2.0 #2
+
+6) La commande minfo renvoie l'adresse MAC utilisée : 00:17:0d:00:00:6d:ce:66.
+Le netid est : 1234.
+
+7) La commande pour récupérer la clé d'association du réseau (Join Key) est : mget jkey. Le paramètre jkey est caché par mesure de sécurité. 
+
+
 
 
